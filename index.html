@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Black Symbols — Duvar Kağıdı v4.0 Social Gate</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Symbols — Duvar Kâğıdı Oluşturucu</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -97,6 +97,46 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
 .download-promo.show{display:block}
 .contact-title-status{font-family:"Arial Black",Arial,sans-serif;font-size:.62rem;line-height:1.55;color:#666;margin-bottom:10px}
 
+
+.site{margin-bottom:6px}
+.sub{margin-bottom:16px;color:#555;letter-spacing:.08em;font-size:.77rem}
+.editor{background:#fff;border:1px solid #ddd;border-radius:9px;padding:15px;margin-bottom:12px}
+.editor label,.formats legend{display:block;font:700 .93rem/1.45 system-ui,sans-serif;color:#171717}
+.editor .inp-row{margin:7px 0 8px;gap:8px}
+#inp{width:100%;min-width:0;min-height:46px;font:600 1rem/1.3 system-ui,sans-serif}
+#bg{min-height:44px}
+.editor-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.editor-tools button,.formats label{min-height:44px;padding:9px 11px;border:1px solid #bbb;border-radius:5px;background:#fff;color:#181818;font:600 .83rem/1.3 system-ui,sans-serif}
+.editor-tools button:focus-visible,.formats label:focus-within,.btn:focus-visible{outline:2px solid #b45b00;outline-offset:3px}
+.editor-note{min-height:1.5em;margin:4px 0;font:.82rem/1.45 system-ui,sans-serif;color:#616161}
+.editor-note.error{color:#952a18;font-weight:650}
+.formats{border:0;margin:9px 0 0;min-width:0}
+.format-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.formats label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.formats label:has(input:checked){border-color:#111;background:#111;color:#fff}
+.formats input{appearance:auto;-webkit-appearance:auto;width:14px;min-width:14px;height:14px;flex:none;padding:0;accent-color:#FF8700}
+.pvs{justify-content:center;margin:6px 0 14px}
+.pv{flex:0 1 760px}
+#pv-phone{flex-basis:280px}
+#pv-square{flex-basis:470px}
+.pv[hidden],.dlr button[hidden]{display:none!important}
+.pvl{font-size:.74rem;color:#555}
+.btn.mod{color:#181818;min-height:46px}
+.flowblock h3,.flowblock p,.hint,.policy,.notice-inline,.ccheck{font-family:system-ui,sans-serif}
+.flowblock h3{font-size:.9rem}
+.flowblock p,.hint,.policy,.notice-inline,.ccheck{font-size:.83rem}
+.download-consent{display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;font:.84rem/1.45 system-ui,sans-serif}
+.download-consent input{appearance:auto;-webkit-appearance:auto;flex:none;min-width:0;width:17px;height:17px;margin-top:2px;padding:0;accent-color:#FF8700}
+.post-help{margin:15px 0}
+.post-help summary{cursor:pointer;font-weight:700}
+@media(max-width:500px){
+ .wrap{padding:12px 10px 32px}
+ .editor{padding:12px}
+ .editor .inp-row{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #inp{grid-column:1/-1}
+ .pvs{flex-direction:row}
+ .pv{width:100%}
+}
 </style>
 </head>
 <body>
@@ -104,52 +144,43 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
   <div class="site">blacksymbols.com</div>
   <div class="sub">ÜCRETSİZ DUVAR KAĞIDI OLUŞTURUCU</div>
 
-  <div class="policy">
-    <b>BLACK SYMBOLS</b>, kişisel ifadeleri ve duyguları görsel bir dile dönüştüren eğlenceli bir ifade aracıdır.
-    Bu oluşturucuya girilen her ifade BLACK SYMBOLS tarafından incelenebilir, ilham kaynağı olarak kullanılabilir ve uygun görülürse blacksymbols.com üzerinde hazır ürün / cümle fikri olarak yayımlanabilir.
-  </div>
-
-  <div class="hint">
-    <div class="rules-title">ВНИМАТЕЛЬНО ИЗУЧИТЕ 5 ПРОСТЫХ ПРАВИЛ</div>
-    <ol class="rules-list">
-      <li>Frazanızı her zaman <b>BÜYÜK HARFLERLE</b> yazın.</li>
-      <li>Maksimum <b>45 karakter</b> ve maksimum <b>3 satır</b> kullanın.</li>
-      <li>Yeni satır için <b>|</b> kullanın: <b>LIVE | LOVE | LAUGH</b>.</li>
-      <li>Turuncu vurgu için <b>%</b> kullanın: <b>I %<span class="accent">LOVE</span>% YOU</b>.</li>
-      <li>Türkçe, İngilizce ve Rusça harfler desteklenir.</li>
-    </ol>
-  </div>
-
-  <div class="flowblock" id="culture-block">
-    <h3>BLACK SYMBOLS ALT KÜLTÜRÜNÜN BİR PARÇASI OL</h3>
-    <p>Kendi cümleni öner — belki de senin ifaden başka insanlara ilham verir. Black Symbols dünyasına katıl, fikir üret, paylaş ve kendi tarzını duvara taşı.</p>
-    <div class="nav-cta">
-      <a href="https://blacksymbols.com/" target="_blank">ANA SAYFA</a>
-      <a href="https://blacksymbols.com/store" target="_blank">MAĞAZA</a>
-      <a href="https://blacksymbols.com/individual" target="_blank">KENDİ HARF SÜSÜNÜ OLUŞTUR</a>
+  <section class="editor" aria-label="Duvar kâğıdı düzenleyicisi">
+    <label for="inp">Cümleni yaz</label>
+    <div class="inp-row">
+      <input id="inp" value="" placeholder="Örn. İYİ Kİ VARSIN" oninput="bwInput(false)" onblur="bwInput(true)" aria-describedby="cc input-note">
+      <span class="cc" id="cc">0/45</span>
+      <select id="bg" onchange="bwGo()" aria-label="Arka plan">
+        <option value="w">Beyaz</option>
+        <option value="ow">Krem</option>
+        <option value="lg">Açık gri</option>
+        <option value="bk">Siyah</option>
+      </select>
     </div>
-  </div>
-
-  <div class="inp-row">
-    <input id="inp" value="" placeholder="YAZINIZI GİRİN..." maxlength="60" oninput="bwInput(false)" onblur="bwInput(true)">
-    <span class="cc" id="cc">0/45</span>
-    <select id="bg" onchange="bwGo()">
-      <option value="w">Beyaz</option>
-      <option value="ow">Krem</option>
-      <option value="lg">Açık gri</option>
-      <option value="bk">Siyah</option>
-    </select>
-  </div>
-
+    <div class="editor-tools">
+      <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorMark('line')">+ Yeni satır</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="insertEditorMark('accent')">Turuncu vurgu</button>
+      <button type="button" onclick="loadEditorExample('İYİ Kİ|VARSIN')">İYİ Kİ VARSIN</button>
+      <button type="button" onclick="loadEditorExample('I %LOVE% YOU')">I LOVE YOU</button>
+    </div>
+    <p id="input-note" class="editor-note" aria-live="polite">3 satıra kadar, satır başına 15 karakter.</p>
+    <fieldset class="formats">
+      <legend>Önizleme biçimi</legend>
+      <div class="format-actions">
+        <label><input type="radio" name="wall-format" value="p" checked onchange="setWallpaperFormat(this.value)"> Telefon 9:16</label>
+        <label><input type="radio" name="wall-format" value="d" onchange="setWallpaperFormat(this.value)"> Masaüstü 16:9</label>
+        <label><input type="radio" name="wall-format" value="s" onchange="setWallpaperFormat(this.value)"> Kare 1:1</label>
+      </div>
+    </fieldset>
+  </section>
   <div class="pvs">
-    <div class="pv" id="pv-phone"><div class="pvl">TELEFON 9:16</div><canvas id="cp"></canvas></div>
-    <div class="pv" id="pv-desktop"><div class="pvl">MASAÜSTÜ 16:9</div><canvas id="cd"></canvas></div>
-    <div class="pv temp-hide" id="pv-square"><div class="pvl">KARE 1:1</div><canvas id="cs"></canvas></div>
+    <div class="pv" id="pv-phone"><div class="pvl">TELEFON 9:16</div><canvas id="cp" aria-label="Telefon önizlemesi"></canvas></div>
+    <div class="pv" id="pv-desktop" hidden><div class="pvl">MASAÜSTÜ 16:9</div><canvas id="cd" aria-label="Masaüstü önizlemesi"></canvas></div>
+    <div class="pv" id="pv-square" hidden><div class="pvl">KARE 1:1</div><canvas id="cs" aria-label="Kare önizleme"></canvas></div>
   </div>
 
   <div class="flowblock" id="social-gate">
-    <h3>ÜCRETSİZ GÖRSEL İÇİN BİZE DESTEK OL</h3>
-    <p>Bu araç ücretsizdir. Görselinizi hazırlamak için BLACK SYMBOLS sosyal medya hesaplarından birini takip ederek bize destek olun.</p>
+    <h3>HİKÂYENDE PAYLAŞ, BLACK SYMBOLS’U ETİKETLE</h3>
+    <p>Sayfanın bağlantısını veya önizlemeni hikâyende ya da gönderinde paylaş ve Black Symbols’u etiketle. Aşağıdan hesabımızı açabilirsin. Paylaşımını otomatik olarak doğrulamıyoruz.</p>
     <div class="flow-actions">
       <button class="social-btn instagram" onclick="socialGateClick('instagram')">Instagram</button>
       <button class="social-btn tiktok" onclick="socialGateClick('tiktok')">TikTok</button>
@@ -158,7 +189,7 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
     </div>
     <div id="social-click-note" class="notice-inline hidden"></div>
     <div class="flow-actions hidden" id="social-confirm-row">
-      <button class="mini-btn orange" onclick="confirmSocialGate()">TAKİP ETTİM, DEVAM ET</button>
+      <button class="mini-btn orange" onclick="confirmSocialGate()">PAYLAŞTIM, DEVAM ET</button>
     </div>
   </div>
 
@@ -213,7 +244,7 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
     </div>
     <div class="ccheck">
       <input type="checkbox" id="cpub" onchange="validateContactForm()">
-      <span>Cümlemi blacksymbols.com sitesinde yayımlamayı ve ürün / hazır cümle fikri olarak kullanılmasını kabul ediyorum *</span>
+      <label for="cpub">Cümlemin blacksymbols.com’da ürün fikri olarak değerlendirilmesine izin veriyorum (isteğe bağlı).</label>
     </div>
     <div class="flow-actions">
       <button class="mini-btn orange disabled" id="btn-contact-submit" onclick="submitContactForm()">FORMU GÖNDER</button>
@@ -230,14 +261,26 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
     </div>
   </div>
 
+  <label class="download-consent"><input id="publish-download" type="checkbox">Cümlemin Black Symbols kataloğu için değerlendirilmesine izin veriyorum (isteğe bağlı).</label>
   <div class="dlr">
     <button class="btn phone disabled" id="btn-p" onclick="bwDl('p')">&#8595; TELEFON İÇİN İNDİR</button>
-    <button class="btn desktop disabled" id="btn-d" onclick="bwDl('d')">&#8595; MASAÜSTÜ İÇİN İNDİR</button>
-    <button class="btn square disabled temp-hide" id="btn-s" onclick="bwDl('s')">&#8595; KARE İÇİN İNDİR</button>
+    <button class="btn desktop disabled" id="btn-d" hidden onclick="bwDl('d')">&#8595; MASAÜSTÜ İÇİN İNDİR</button>
+    <button class="btn square disabled" id="btn-s" hidden onclick="bwDl('s')">&#8595; KARE İÇİN İNDİR</button>
   </div>
 
-  <div class="ph">HIZLI CÜMLELER - Ruh Haline Göre</div>
-  <div class="ps" id="ps"></div>
+  <details class="hint post-help">
+    <summary>Nasıl çalışır?</summary>
+    <p>Boşluklar karakter sınırına dâhildir. Türkçe, İngilizce ve Rusça harfleri kullanabilirsin. Yeni satır için |, turuncu vurgu için % işareti de kullanılabilir.</p>
+  </details>
+  <details class="post-help">
+    <summary>Ruh hâline göre hazır cümleler</summary>
+    <div class="ps" id="ps"></div>
+  </details>
+  <nav class="nav-cta" aria-label="Black Symbols">
+    <a href="https://blacksymbols.com/" target="_blank" rel="noopener">ANA SAYFA</a>
+    <a href="https://blacksymbols.com/magazin" target="_blank" rel="noopener">MAĞAZA</a>
+    <a href="https://blacksymbols.com/cumlekenditasarim" target="_blank" rel="noopener">KENDİ HARF SÜSÜNÜ OLUŞTUR</a>
+  </nav>
 </div>
 
 <script>
@@ -419,7 +462,7 @@ function socialGateClick(network){
 
   const note = el('social-click-note');
   if(note){
-    note.textContent = (network || '').toUpperCase() + ' açıldı. Takip ettikten sonra devam edebilirsiniz.';
+    note.textContent = (network || '').toUpperCase() + ' hesabımız açıldı. Paylaştıktan sonra burada devam et.';
     note.className = 'notice-inline ok';
   }
   show('social-confirm-row');
@@ -444,8 +487,55 @@ function confirmSocialGate(){
   updateActionButtons();
 }
 
+function phraseLayout(raw){
+  const value = String(raw||'').replace(/\u00a0/g,' ');
+  const clean = normalizeInputValue(value, true);
+  const rows = clean.split('|');
+  const counts = rows.map(row => Array.from(row.replace(/%/g,'').trim()).length);
+  const total = counts.reduce((sum,count)=>sum+count,0);
+  let error = '';
+  if(/[^A-Za-zА-ЯЁа-яёÇĞİÖŞÜçğıöşü |%]/.test(value)) error = 'Yalnızca Türkçe, İngilizce ve Rusça harfler kullanılabilir.';
+  else if(rows.length > 3) error = 'En fazla 3 satır kullanabilirsin.';
+  else if(counts.some(count=>count>15)) error = (counts.findIndex(count=>count>15)+1)+'. satırda 15 karakteri aşma.';
+  else if(total>0 && counts.some(count=>count===0)) error = 'Boş satırı doldur veya kaldır.';
+  else if(rows.some(row=>(row.match(/%/g)||[]).length%2)) error = 'Vurguyu iki % işareti arasında bırak.';
+  return {clean,counts,total,error};
+}
+
 function mainPhraseOK(){
-  return visLen(el('inp').value || '') > 0;
+  const layout = phraseLayout(el('inp').value);
+  return layout.total > 0 && !layout.error;
+}
+
+function loadEditorExample(example){
+  el('inp').value = example;
+  bwInput();
+  el('inp').focus();
+}
+
+function insertEditorMark(kind){
+  const input = el('inp');
+  const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a;
+  if(kind==='line'){
+    if(input.value.split('|').length>=3 && !input.value.slice(a,b).includes('|')){
+      el('input-note').textContent = 'En fazla 3 satır kullanabilirsin.';
+      return;
+    }
+    input.setRangeText('|',a,b,'end');
+  } else {
+    input.setRangeText('%'+input.value.slice(a,b)+'%',a,b,'end');
+    if(a===b) input.setSelectionRange(a+1,a+1);
+  }
+  bwInput();
+  input.focus();
+}
+
+function setWallpaperFormat(key){
+  const ids = {p:'pv-phone',d:'pv-desktop',s:'pv-square'};
+  for(const [k,id] of Object.entries(ids)) {
+    el(id).hidden = k!==key;
+    el('btn-'+k).hidden = k!==key;
+  }
 }
 
 function resetFlowOnPhraseChange(){
@@ -498,14 +588,6 @@ function hideContactForm(){
 }
 
 function redDecline(){
-  sendToPim(collectCustomerPayloadBase({
-    event_type:'red_declined',
-    contact_requested:'false',
-    manual_review_needed:'false',
-    input_reset:'true',
-    download_blocked:'true',
-    download_allowed:'false'
-  }));
   el('inp').value = '';
   resetFlowOnPhraseChange();
   bwInput(true);
@@ -515,6 +597,10 @@ function redDecline(){
 function submitContactForm(){
   if(!validateContactForm(true)){
     alert('Lütfen iletişim formundaki zorunlu alanları doldurun ve onay kutularını işaretleyin.');
+    return false;
+  }
+  if(isWallpaperPreview()){
+    setModerationMessage('wait','Önizleme modu: form gönderilmedi.');
     return false;
   }
   contactSubmittedForCurrentPhrase = true;
@@ -903,12 +989,12 @@ function updateActionButtons(){
   const modReady = phraseOK && socialGateDone;
 
   const modBtn = document.getElementById('btn-mod');
-  if(modBtn) modBtn.classList.toggle('disabled', !modReady);
+  if(modBtn){ modBtn.classList.toggle('disabled', !modReady); modBtn.disabled = !modReady; }
 
   const approved = phraseOK && preparedSamePhrase && downloadUnlocked && (moderationState === 'green' || moderationState === 'yellow');
   ['btn-p','btn-d','btn-s'].forEach(id=>{
     const b = document.getElementById(id);
-    if(b){ b.classList.toggle('disabled', !approved); }
+    if(b){ b.classList.toggle('disabled', !approved); b.disabled = !approved; }
   });
   return approved;
 }
@@ -916,7 +1002,7 @@ function updateActionButtons(){
 function runModeration(){
   bwInput(true);
   if(!mainPhraseOK()){
-    alert('Lütfen önce bir cümle yazın.');
+    alert(phraseLayout(el('inp').value).error || 'Lütfen önce bir cümle yazın.');
     return false;
   }
   if(!socialGateDone){
@@ -1026,7 +1112,7 @@ function validateContactForm(updateButtons=true){
   const pub = !!(document.getElementById('cpub') && document.getElementById('cpub').checked);
   const honeypotOK = !String((document.getElementById('cwebsite')||{}).value||'').trim();
 
-  const ok = nameOK && phoneOK && !!social && nick.length >= 2 && kvkk && pub && honeypotOK;
+  const ok = nameOK && phoneOK && !!social && nick.length >= 2 && kvkk && honeypotOK;
   const b = document.getElementById('btn-contact-submit');
   if(b){ b.classList.toggle('disabled', !ok); }
   if(updateButtons){ updateActionButtons(); }
@@ -1037,47 +1123,20 @@ function validateForm(updateButtons=true){
   return validateContactForm(updateButtons);
 }
 
-function bwInput(finalClean=false){
-  const inp = document.getElementById('inp');
-  const cur = inp.selectionStart || 0;
-  const before = inp.value;
-  const beforeSig = phraseModerationSignature();
-  let val = normalizeInputValue(before, finalClean);
-
-  // Max two | (3 rows max).
-  const pipes = val.split('|').length - 1;
-  if(pipes > 2){
-    let count = 0;
-    val = val.replace(/\|/g, m => { count++; return count <= 2 ? m : ''; });
+function bwInput(){
+  const inp = el('inp');
+  const layout = phraseLayout(inp.value);
+  const cc = el('cc');
+  cc.textContent = layout.total+'/45';
+  cc.className = 'cc'+(layout.error?' over':layout.total>38?' warn':'');
+  const note = el('input-note');
+  note.textContent = layout.error || (layout.total ? 'Satırlar: '+layout.counts.map(count=>count+'/15').join(' · ') : '3 satıra kadar, satır başına 15 karakter.');
+  note.className = 'editor-note'+(layout.error?' error':'');
+  inp.setAttribute('aria-invalid',String(!!layout.error));
+  if(lastModeratedSignature && phraseModerationSignature() !== lastModeratedSignature){
+    resetFlowOnPhraseChange();
+    el('publish-download').checked = false;
   }
-
-  // Max 15 visible chars per row, preserving % markers. Spaces count as visible chars.
-  // Total limit remains 45 because max 3 rows × 15 chars.
-  val = val.split('|').map(seg => {
-    let count = 0, out = '';
-    for(const ch of seg){
-      if(ch !== '%') count++;
-      if(count > 15) break;
-      out += ch;
-    }
-    return out;
-  }).join('|');
-
-  if(val !== before){
-    const delta = before.length - val.length;
-    inp.value = val;
-    const pos = Math.max(0, cur - Math.max(delta,0));
-    try{ inp.setSelectionRange(pos,pos); }catch(e){}
-  }
-
-  const len = visLen(inp.value);
-  const cc = document.getElementById('cc');
-  cc.textContent = len+'/45';
-  cc.className = 'cc'+(len>45?' over':len>38?' warn':'');
-
-  const afterSig = phraseModerationSignature();
-  const phraseChanged = lastModeratedSignature && afterSig !== lastModeratedSignature;
-  if(phraseChanged){ resetFlowOnPhraseChange(); }
   updateActionButtons();
   bwGo();
 }
@@ -1253,7 +1312,8 @@ const CVS={p:document.getElementById('cp'),d:document.getElementById('cd'),s:doc
 const CACHE={};
 
 function bwGo(){
-  const raw = getRenderPhraseRaw();
+  const layout = phraseLayout(el('inp').value);
+  const raw = layout.error ? '' : getRenderPhraseRaw();
   const bg=document.getElementById('bg').value;
   for(const[key,cfg]of Object.entries(CFGS)){
     const off=document.createElement('canvas');
@@ -1276,7 +1336,12 @@ function getSourcePageUrl(){
   return document.referrer || location.href;
 }
 
+function isWallpaperPreview(){
+  return new URLSearchParams(location.search).get('preview')==='1';
+}
+
 function sendToPim(payload){
+  if(isWallpaperPreview()) return false;
   if(!isPimUrlReady()){
     console.warn('PIM URL is not set correctly. Paste the deployed Apps Script /exec URL into the single APPS_SCRIPT_URL constant only.');
     return false;
@@ -1339,13 +1404,17 @@ function bwDl(key){
 
   showDownloadPromo();
 
-  sendToPim(collectCustomerPayloadBase({
-    format:key,
-    filename:fname,
-    download_blocked:'false',
-    event_type:'download',
-    contact_requested:contactSubmittedForCurrentPhrase?'true':'false'
-  }));
+  if(el('publish-download').checked){
+    sendToPim(collectCustomerPayloadBase({
+      format:key,
+      filename:fname,
+      download_blocked:'false',
+      event_type:'download',
+      contact_requested:'false',
+      consent_publish:'true',
+      consent_phrase_site:'true'
+    }));
+  }
 
   off.toBlob(function(blob){
     const url=URL.createObjectURL(blob);
@@ -1451,7 +1520,19 @@ PHRASE_GROUPS.forEach(group=>{
   pc.appendChild(box);
 });
 
-function init(){ defaultPhonePrefix(); sanitizePhoneInput(); validateContactForm(false); updateActionButtons(); bwInput(); }
+function init(){
+  if(isWallpaperPreview()){
+    const note = document.createElement('p');
+    note.className = 'hint';
+    note.textContent = 'Önizleme: hiçbir form veya ifade PIM’e gönderilmez.';
+    el('inp').closest('.editor').before(note);
+  }
+  defaultPhonePrefix();
+  sanitizePhoneInput();
+  validateContactForm(false);
+  updateActionButtons();
+  bwInput();
+}
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); }
 else{ setTimeout(init,0); }
 window.addEventListener('resize',()=>{ clearTimeout(window._rt); window._rt=setTimeout(bwGo,200); });
