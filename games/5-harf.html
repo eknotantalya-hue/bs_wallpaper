@@ -102,7 +102,7 @@ const key='bs-five-harf-v2',data=load(key),stats={rounds:0,wins:0,attempts:0,sec
 const langs=['tr','ru','en'];function nextLang(){return langs[(langs.indexOf(lang)+1)%langs.length];}const remembered=load(key+'lang');let lang=langs.includes(remembered)?remembered:(/^ru\b/i.test(navigator.language)?'ru':'tr'),target='',input='',rows=[],started=0,status='',won=false,screen='home',detail='',ret='home';const tr=()=>strings[lang]||strings.tr;
 function show(id){screen=id;for(const n of ['home','round','detail','result'])$(n).hidden=n!==id;}
 function fitLegacyFrame(){if(window.parent===window)return;const available=Number(window.screen.availHeight||window.screen.height);if(available&&innerHeight>available+80)document.documentElement.style.setProperty('--game-height',Math.max(295,available-(innerWidth<700?190:145))+'px');else document.documentElement.style.removeProperty('--game-height');}window.addEventListener('resize',fitLegacyFrame);fitLegacyFrame();
-function localize(){document.documentElement.lang=lang;document.title='5 '+tr().letters+' · Black Symbols';$('lang').textContent=nextLang().toUpperCase();$('lang').setAttribute('aria-label','Language: '+nextLang().toUpperCase());document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});const label=$('titleLetters');label.classList.toggle('title-glyphs',lang==='tr');if(lang==='tr'){label.setAttribute('aria-label','HARF');label.innerHTML=Array.from('HARF',glyph).join('');}else{label.removeAttribute('aria-label');}label.parentElement.setAttribute('aria-label','5 '+tr().letters);if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result'){resultText();renderGarland(target);}}
+function localize(){document.documentElement.lang=lang;document.title='5 '+tr().letters+' · Black Symbols';$('lang').textContent=lang.toUpperCase();$('lang').setAttribute('aria-label',({ru:'Язык: русский. Нажми, чтобы переключить.',tr:'Dil: Türkçe. Değiştirmek için dokun.',en:'Language: English. Tap to switch.'})[lang]||'Language');document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});const label=$('titleLetters');label.classList.toggle('title-glyphs',lang==='tr');if(lang==='tr'){label.setAttribute('aria-label','HARF');label.innerHTML=Array.from('HARF',glyph).join('');}else{label.removeAttribute('aria-label');}label.parentElement.setAttribute('aria-label','5 '+tr().letters);if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result'){resultText();renderGarland(target);}}
 function start(){target=WORDS[stats.rounds % WORDS.length];input='';rows=[];started=Date.now();status='';show('round');draw();}
 function draw(){const t=tr();$('level').textContent=t.level+' '+(stats.rounds+1);$('coins').textContent=stats.coins;const board=$('grid');board.setAttribute('aria-label',t.board);board.replaceChildren();let ranks={absent:1,present:2,correct:3},keys={};for(let i=0;i<6;i++){const row=document.createElement('div');row.className='row';const prev=rows[i];for(let j=0;j<5;j++){const box=document.createElement('div');const ch=prev?.[0][j]??(i===rows.length?input[j]:''),mark=prev?.[1][j]??'';box.className='cell '+mark+(i===rows.length&&j===input.length?' current':'');box.innerHTML=ch?glyph(ch):'';box.setAttribute('aria-label',ch?(ch+(mark?', '+t[mark]:'')):t.unknown);if(mark&&(!keys[ch]||ranks[mark]>ranks[keys[ch]]))keys[ch]=mark;row.append(box);}board.append(row);}
 const kb=$('keyboard'),existing=kb.querySelector('[data-key]');kb.setAttribute('aria-label',t.keyboard);if(!existing){for(let i=0;i<3;i++){const line=document.createElement('div');line.className='keys';for(const ch of [...KEYS[i],...(i===0?['⌫']:i===2?['↵']:[])]){const b=document.createElement('button');b.type='button';b.dataset.key=ch;b.onclick=()=>tap(ch);line.append(b);}kb.append(line);}}for(const b of kb.querySelectorAll('[data-key]')){const ch=b.dataset.key,act=ch==='⌫'||ch==='↵';b.className='key '+(act?'action':(keys[ch]||''));if(!b.firstChild||act)b.innerHTML=ch==='⌫'?'⌫':ch==='↵'?t.enter:keyGlyph(ch);b.setAttribute('aria-label',ch==='⌫'?t.del:ch==='↵'?t.enter:ch+(keys[ch]?', '+t[keys[ch]]:''));}$('msg').textContent=status==='need'?t.need:rows.length?(6-rows.length)+t.left:' ';}
@@ -149,16 +149,10 @@ function renderGarland(word){
   ctx.font='400 '+36*s+'px Arial';ctx.textAlign='center';ctx.fillStyle='#111';ctx.fillText('blacksymbols.com',W/2,H-70*s);
 }
 function downloadCanvas(){
-  const cv=document.getElementById("garland");
-  cv.toBlob(blob=>{
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url; a.download="black_symbols_5_harf_"+target.toLowerCase()+".jpg";
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},2000);
-  },"image/jpeg",0.96);
+ const cv=document.getElementById('garland'),a=document.createElement('a');
+ a.href=cv.toDataURL('image/jpeg',.96);
+ a.download='black_symbols_5_harf_'+target.toLocaleLowerCase('tr-TR')+'.jpg';
+ document.body.append(a);a.click();a.remove();
 }
-
-
 $('play').onclick=()=>{if(started&&rows.length<6&&!won){show('round');draw();}else start();};$('rules').onclick=()=>detailScreen('rules');$('record').onclick=()=>detailScreen('record');$('back').onclick=()=>show(ret);$('again').onclick=start;$('menu').onclick=()=>show('home');$('homeAgain').onclick=()=>{started=0;won=false;show('home');};$('download').onclick=downloadCanvas;$('lang').onclick=()=>{lang=nextLang();save(key+'lang',lang);localize();};document.addEventListener('keydown',e=>{if(screen!=='round'||(e.key==='Enter'&&e.target?.closest?.('button,a'))||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;const key=e.key==='Enter'?'↵':e.key==='Backspace'?'⌫':bsUpper(e.key);if(key==='↵'||key==='⌫'||key.length===1&&KEYS.join('').includes(key)){e.preventDefault();tap(key);}});localize();show('home');
 </script></html>
