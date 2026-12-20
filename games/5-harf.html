@@ -99,81 +99,52 @@ const key='bs-five-harf-v2',data=load(key),stats={rounds:0,wins:0,attempts:0,sec
 let lang=load(key+'lang')||(/^ru\b/i.test(navigator.language)?'ru':'tr'),target='',input='',rows=[],started=0,status='',won=false,screen='home',detail='',ret='home';const tr=()=>strings[lang]||strings.tr;
 function show(id){screen=id;for(const n of ['home','round','detail','result'])$(n).hidden=n!==id;}
 function fitLegacyFrame(){if(window.parent===window)return;const available=Number(window.screen.availHeight||window.screen.height);if(available&&innerHeight>available+80)document.documentElement.style.setProperty('--game-height',Math.max(295,available-(innerWidth<700?190:145))+'px');else document.documentElement.style.removeProperty('--game-height');}window.addEventListener('resize',fitLegacyFrame);fitLegacyFrame();
-function localize(){document.documentElement.lang=lang;document.title='5 '+tr().letters+' · Black Symbols';$('lang').textContent=lang==='tr'?'RU':'TR';document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});const label=$('titleLetters');label.classList.toggle('title-glyphs',lang==='tr');if(lang==='tr'){label.setAttribute('aria-label','HARF');label.innerHTML=Array.from('HARF',glyph).join('');}else{label.removeAttribute('aria-label');}label.parentElement.setAttribute('aria-label','5 '+tr().letters);if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result')resultText();}
+function localize(){document.documentElement.lang=lang;document.title='5 '+tr().letters+' · Black Symbols';$('lang').textContent=lang==='tr'?'RU':'TR';document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});const label=$('titleLetters');label.classList.toggle('title-glyphs',lang==='tr');if(lang==='tr'){label.setAttribute('aria-label','HARF');label.innerHTML=Array.from('HARF',glyph).join('');}else{label.removeAttribute('aria-label');}label.parentElement.setAttribute('aria-label','5 '+tr().letters);if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result'){resultText();renderGarland(target);}}
 function start(){target=WORDS[stats.rounds % WORDS.length];input='';rows=[];started=Date.now();status='';show('round');draw();}
 function draw(){const t=tr();$('level').textContent=t.level+' '+(stats.rounds+1);$('coins').textContent=stats.coins;const board=$('grid');board.setAttribute('aria-label',t.board);board.replaceChildren();let ranks={absent:1,present:2,correct:3},keys={};for(let i=0;i<6;i++){const row=document.createElement('div');row.className='row';const prev=rows[i];for(let j=0;j<5;j++){const box=document.createElement('div');const ch=prev?.[0][j]??(i===rows.length?input[j]:''),mark=prev?.[1][j]??'';box.className='cell '+mark+(i===rows.length&&j===input.length?' current':'');box.innerHTML=ch?glyph(ch):'';box.setAttribute('aria-label',ch?(ch+(mark?', '+t[mark]:'')):t.unknown);if(mark&&(!keys[ch]||ranks[mark]>ranks[keys[ch]]))keys[ch]=mark;row.append(box);}board.append(row);}
 const kb=$('keyboard'),existing=kb.querySelector('[data-key]');kb.setAttribute('aria-label',t.keyboard);if(!existing){for(let i=0;i<3;i++){const line=document.createElement('div');line.className='keys';for(const ch of [...KEYS[i],...(i===0?['⌫']:i===2?['↵']:[])]){const b=document.createElement('button');b.type='button';b.dataset.key=ch;b.onclick=()=>tap(ch);line.append(b);}kb.append(line);}}for(const b of kb.querySelectorAll('[data-key]')){const ch=b.dataset.key,act=ch==='⌫'||ch==='↵';b.className='key '+(act?'action':(keys[ch]||''));if(!b.firstChild||act)b.innerHTML=ch==='⌫'?'⌫':ch==='↵'?t.enter:keyGlyph(ch);b.setAttribute('aria-label',ch==='⌫'?t.del:ch==='↵'?t.enter:ch+(keys[ch]?', '+t[keys[ch]]:''));}$('msg').textContent=status==='need'?t.need:rows.length?(6-rows.length)+t.left:' ';}
 function tap(ch){if(screen!=='round')return;if(ch==='↵'){if(input.length!==5){status='need';draw();return;}rows.push([input,scoreGuess(input,target)]);won=input===target;if(won||rows.length===6){stats.rounds++;if(won){stats.wins++;stats.coins+=5;stats.attempts+=rows.length;stats.seconds+=Math.max(1,Math.round((Date.now()-started)/1000));}save(key,stats);show('result');resultText();renderGarland(target);return;}input='';}else if(ch==='⌫'){input=input.slice(0,-1);}else if(input.length<5&&KEYS.join('').includes(ch)&&ch.length===1){input+=ch;}status='';draw();}
 function resultText(){$('resultTitle').textContent=won?tr().win:tr().loss;$('outcome').textContent=tr().word+' '+target;}
 function detailScreen(type,returnTo='home'){detail=type;ret=returnTo;show('detail');const t=tr();$('detailTitle').textContent=t[type];if(type==='rules'){$('detailBody').innerHTML='<p>'+t.rulesIntro+'</p><ul>'+t.colors.map((x,i)=>'<li class="mark '+['ok','some','no'][i]+'">'+x+'</li>').join('')+'</ul><p>'+t.doubles+'</p>';}else{const sec=stats.wins?Math.round(stats.seconds/stats.wins):0;const vals=[stats.wins,stats.rounds?Math.round(100*stats.wins/stats.rounds)+'%':'—',stats.wins?(stats.attempts/stats.wins).toFixed(1):'—',stats.wins?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):'—'];$('detailBody').innerHTML='<dl class="stats">'+[t.wins,t.pct,t.attempts,t.time].map((x,i)=>'<dt>'+x+'</dt><dd>'+vals[i]+'</dd>').join('')+'</dl>';}}
-function buildLetterCanvas(ch, bodyH, color){
-  const d=SL[bsUpper(ch)];
-  const oc=document.createElement("canvas");
-  if(!d){
-    oc.width=bodyH*.75; oc.height=bodyH;
-    const cx=oc.getContext("2d");
-    cx.fillStyle=color; cx.font='900 '+Math.round(bodyH*.8)+'px Arial Black';
-    cx.textAlign='center'; cx.textBaseline='middle';
-    cx.fillText(ch,oc.width/2,oc.height/2);
-    return {canvas:oc,w:oc.width,h:oc.height,anchor:bodyH*.09};
-  }
-  const v=vbP(d.vb);
-  const sc=bodyH/v.h;
-  oc.width=Math.ceil(v.w*sc);
-  oc.height=Math.ceil(bodyH);
-  const cx=oc.getContext("2d");
-  cx.save(); cx.scale(sc,sc); cx.fillStyle=color;
-  d.p.forEach(pd=>cx.fill(new Path2D(pd),"evenodd"));
-  cx.restore();
-  return {canvas:oc,w:oc.width,h:oc.height,anchor:bodyH*.09};
-}
-function measureWord(word, bodyH){
-  let w=0, gap=bodyH*.08;
-  Array.from(word).forEach((ch,i)=>{
-    const lb=buildLetterCanvas(ch,bodyH,"#111");
-    w+=lb.w; if(i<word.length-1) w+=gap;
+// Exact punched-hole centres in the source SVG coordinate system.
+// Extracted from the closed cutout subpaths; each pair is ordered left to right.
+const HOLES={A:[59,12,89,12],B:[10,10.5,79,10.5],C:[42,14,89,14],D:[11,10.5,74,10.5],E:[11,10.5,90,10.5],G:[53,17,117,17],H:[10,9.5,103,9.5],I:[5,3.5,10,3.5],K:[13,12.5,123,12.5],L:[10,9.5,25,9.5],M:[15,15,173,15],N:[13,12.5,128,12.5],O:[44,12.5,89,12.5],R:[11,11,86,11],S:[36,14,82,14],T:[12,12,119,12],U:[13,12.5,129,12.5],Y:[25,14,154,14],Z:[21,12.5,123,12.5],Ü:[5,23,64,23],İ:[3,7.5,7,7.5]};
+function garlandLayout(word,W,H){
+  const shapes=Array.from(word,ch=>{const d=SL[bsUpper(ch)],v=vbP(d.vb),holes=HOLES[bsUpper(ch)];if(!holes)throw Error('Missing punch positions for '+ch);return {d,v,holes,body:v.h-({Ü:16,İ:6}[ch]||0)};});
+  const s=W/1080,gapUnit=.06,ratio=shapes.reduce((r,l)=>r+l.v.w/l.body,0)+gapUnit*Math.max(0,shapes.length-1);
+  const height=Math.min(177*s,.78*W/ratio),gap=gapUnit*height,total=height*ratio,left=(W-total)/2;
+  const x0=Math.max(28*s,left-66*s),x1=Math.min(W-28*s,left+total+66*s),span=x1-x0;
+  const baseY=H*.435,sag=24*s;
+  function yAt(x){const t=(x-x0)/span;return baseY+4*sag*t*(1-t);}
+  let x=left;
+  const letters=shapes.map(l=>{
+    const scale=height/l.body,hw=l.v.w*scale;
+    const [ax,ay,bx,by]=l.holes,mx=(ax+bx)/2,my=(ay+by)/2;
+    const cx=x+(mx-l.v.x)*scale,cy=yAt(cx),t=(cx-x0)/span;
+    const rot=Math.atan(4*sag*(1-2*t)/span)-Math.atan2(by-ay,bx-ax);
+    function point(px,py){let dx=(px-mx)*scale,dy=(py-my)*scale;return [cx+dx*Math.cos(rot)-dy*Math.sin(rot),cy+dx*Math.sin(rot)+dy*Math.cos(rot)];}
+    x+=hw+gap;return {...l,scale,mx,my,cx,cy,rot,holePoints:[point(ax,ay),point(bx,by)]};
   });
-  return w;
+  return {letters,ends:[[x0,baseY],[x1,baseY]]};
 }
 function renderGarland(word){
-  const cv=document.getElementById("garland");
-  const ctx=cv.getContext("2d");
-  const W=cv.width,H=cv.height;
-  ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#FF8700";
-  ctx.font="900 36px Arial Black"; ctx.textAlign="left";
-  ctx.fillText("BLACK SYMBOLS",54,70);
-  ctx.fillStyle="#111"; ctx.textAlign="right";
-  ctx.fillText("5 HARF",W-54,70);
-
-  const bodyH=160;
-  const total=measureWord(word,bodyH);
-  const x0=W/2-total/2;
-  const y=H/2;
-  ctx.strokeStyle="#111"; ctx.lineWidth=3; ctx.lineCap="round";
-  ctx.beginPath();
-  ctx.moveTo(x0-90,y-bodyH*.45);
-  ctx.quadraticCurveTo(W/2,y-bodyH*.20,x0+total+90,y-bodyH*.45);
-  ctx.stroke();
-
-  let x=x0;
-  Array.from(word).forEach((ch,i)=>{
-    const lb=buildLetterCanvas(ch,bodyH,"#111");
-    const t=(x+lb.w/2-(x0-90))/(total+180);
-    const ropeY=(y-bodyH*.45) + Math.sin(Math.PI*t)*bodyH*.25;
-    ctx.save();
-    ctx.globalAlpha=.12; ctx.filter="blur(3px)";
-    ctx.drawImage(lb.canvas,x+4,ropeY-lb.anchor+4);
-    ctx.filter="none"; ctx.globalAlpha=1;
-    ctx.drawImage(lb.canvas,x,ropeY-lb.anchor);
+  const cv=document.getElementById('garland'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,s=W/1080;
+  const {letters,ends}=garlandLayout(word,W,H);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  ctx.font='900 '+36*s+'px Arial';ctx.textAlign='left';ctx.fillStyle='#ff8700';ctx.fillText('BLACK SYMBOLS',54*s,70*s);
+  ctx.textAlign='right';ctx.fillStyle='#111';ctx.fillText('5 '+tr().letters,W-54*s,70*s);
+  ctx.strokeStyle='#111';ctx.lineWidth=2.25*s;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(...ends[0]);
+  for(const l of letters)for(const point of l.holePoints)ctx.lineTo(...point);
+  ctx.lineTo(...ends[1]);ctx.stroke();
+  for(const l of letters){
+    ctx.save();ctx.translate(l.cx,l.cy);ctx.rotate(l.rot);ctx.scale(l.scale,l.scale);
+    ctx.translate(-l.mx,-l.my);ctx.fillStyle='#080808';
+    for(const path of l.d.p)ctx.fill(new Path2D(path),'evenodd');
     ctx.restore();
-    x+=lb.w+bodyH*.08;
-  });
-
-  ctx.font="40px Bebas Neue, Arial"; ctx.textAlign="center"; ctx.fillStyle="#111";
-  ctx.fillText("blacksymbols.com",W/2,H-70);
+  }
+  ctx.font='400 '+36*s+'px Arial';ctx.textAlign='center';ctx.fillStyle='#111';ctx.fillText('blacksymbols.com',W/2,H-70*s);
 }
-
 function downloadCanvas(){
   const cv=document.getElementById("garland");
   cv.toBlob(blob=>{
