@@ -10,7 +10,7 @@
 html,body{width:100%;overflow-x:hidden;background:#f5f5f3;font-family:"Bebas Neue",sans-serif;color:#111}
 .wrap{max-width:980px;margin:0 auto;padding:20px 14px 40px}
 .site{font-size:1.05rem;letter-spacing:.15em;text-align:center;margin-bottom:1px}
-.sub{font-size:.6rem;letter-spacing:.22em;color:#aaa;text-align:center;margin-bottom:14px;font-family:"Arial Black",Arial,sans-serif}
+.sub{font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere;letter-spacing:.22em;color:#FF8700;text-align:center;margin-bottom:14px;font-family:"Arial Black",Arial,sans-serif}
 .hint{background:#eee;border:1px solid #ddd;color:#555;font-family:"Arial Black",Arial,sans-serif;font-size:.66rem;line-height:1.7;padding:9px 13px;border-radius:4px;margin-bottom:11px}
 .hint b{color:#222}
 .hint .accent{color:#FF8700}
@@ -49,6 +49,12 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
 .ph{color:#111;font-size:.6rem;letter-spacing:.2em;margin-bottom:7px;font-family:"Arial Black",Arial,sans-serif}
 .ps{display:flex;flex-direction:column;gap:10px}
 .pgroup{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px}
+#quick-phrases{margin:0 0 12px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:0 10px}
+#quick-phrases>summary,#quick-phrases .pgt{display:list-item;cursor:pointer;min-height:42px;padding-block:13px;line-height:1.35;margin:0;overflow-wrap:anywhere;touch-action:manipulation}
+#quick-phrases summary:focus-visible{outline:2px solid #111;outline-offset:2px;border-radius:3px}
+#quick-phrases>.ps{padding-bottom:10px}
+#quick-phrases .pgroup{padding-block:0}
+#quick-phrases .pgroup[open]{padding-bottom:10px}
 .pgt{font-family:"Arial Black",Arial,sans-serif;font-size:.62rem;letter-spacing:.12em;color:#FF8700;margin-bottom:7px}
 .plang{font-family:"Arial Black",Arial,sans-serif;font-size:.54rem;letter-spacing:.12em;color:#aaa;margin:7px 0 4px}
 .pbuttons{display:flex;flex-wrap:wrap;gap:5px}
@@ -110,7 +116,7 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
   </div>
 
   <div class="hint">
-    <div class="rules-title">ВНИМАТЕЛЬНО ИЗУЧИТЕ 5 ПРОСТЫХ ПРАВИЛ</div>
+    <div class="rules-title">5 BASİT KURALI DİKKATLE OKUYUN</div>
     <ol class="rules-list">
       <li>Frazanızı her zaman <b>BÜYÜK HARFLERLE</b> yazın.</li>
       <li>Maksimum <b>45 karakter</b> ve maksimum <b>3 satır</b> kullanın.</li>
@@ -119,6 +125,11 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
       <li>Türkçe, İngilizce ve Rusça harfler desteklenir.</li>
     </ol>
   </div>
+
+  <details id="quick-phrases">
+    <summary class="ph">HIZLI CÜMLELER - RUH HALİNE GÖRE</summary>
+    <div class="ps" id="ps"></div>
+  </details>
 
   <div class="flowblock" id="culture-block">
     <h3>BLACK SYMBOLS ALT KÜLTÜRÜNÜN BİR PARÇASI OL</h3>
@@ -236,8 +247,6 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
     <button class="btn square disabled temp-hide" id="btn-s" onclick="bwDl('s')">&#8595; KARE İÇİN İNDİR</button>
   </div>
 
-  <div class="ph">HIZLI CÜMLELER - Ruh Haline Göre</div>
-  <div class="ps" id="ps"></div>
 </div>
 
 <script>
@@ -1430,9 +1439,9 @@ const PHRASE_GROUPS=[
 ];
 const pc=document.getElementById('ps');
 PHRASE_GROUPS.forEach(group=>{
-  const box=document.createElement('div');
+  const box=document.createElement('details');
   box.className='pgroup';
-  const title=document.createElement('div');
+  const title=document.createElement('summary');
   title.className='pgt';
   title.textContent=group.title;
   box.appendChild(title);
