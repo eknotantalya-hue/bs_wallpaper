@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Black Symbols — Duvar Kağıdı v4.0 Social Gate</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;overflow-x:hidden;background:#f5f5f3;font-family:"Bebas Neue",sans-serif;color:#111}
@@ -102,6 +102,16 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
 .download-promo{display:none;background:#fff6ea;border:1.5px solid #FF8700;border-radius:6px;padding:11px;margin-bottom:12px;font-family:"Arial Black",Arial,sans-serif;font-size:.62rem;line-height:1.55;color:#4b3a22}
 .download-promo.show{display:block}
 .contact-title-status{font-family:"Arial Black",Arial,sans-serif;font-size:.62rem;line-height:1.55;color:#666;margin-bottom:10px}
+
+/* Black Symbols homepage typography; keep the bespoke preview glyphs unchanged. */
+.wrap{--bs-ui:Montserrat,Arial,sans-serif;--bs-copy:clamp(.875rem,.815rem + .3vw,1rem);--bs-section:clamp(1rem,.87rem + .65vw,1.375rem);padding-bottom:20px}
+.sub,.rules-title,.ph,.pgt,.flowblock h3,.cblock h3{font-family:var(--bs-ui);font-weight:800;letter-spacing:.012em;line-height:1.25}
+.sub{font-size:clamp(1.375rem,1.15rem + 1.15vw,1.875rem);text-wrap:balance;color:#FF8700}
+.rules-title,.ph,.flowblock h3,.cblock h3{font-size:var(--bs-section);color:#111}
+#quick-phrases .pgt{font-size:var(--bs-copy);color:#000;letter-spacing:.02em}
+#quick-phrases .pgt::marker{color:#000}
+.policy,.hint,.flowblock p,.modmsg,.notice-inline,.contact-title-status,.cfield label,.ccheck,.download-promo{font-family:var(--bs-ui);font-size:var(--bs-copy);line-height:1.55}
+.nav-cta a,.flow-actions a,.flow-actions button,.btn{font-family:var(--bs-ui);font-size:.8125rem;font-weight:700;letter-spacing:.02em}
 
 </style>
 </head>
@@ -1468,6 +1478,30 @@ function init(){ defaultPhonePrefix(); sanitizePhoneInput(); validateContactForm
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); }
 else{ setTimeout(init,0); }
 window.addEventListener('resize',()=>{ clearTimeout(window._rt); window._rt=setTimeout(bwGo,200); });
+</script>
+<script id="bs-wallpaper-child-size">
+(function () {
+  if (parent === window) return;
+  var wrap = document.querySelector('.wrap');
+  var last = 0, raf = 0;
+  function report() {
+    raf = 0;
+    var box = wrap.getBoundingClientRect();
+    if (!box.width || !box.height) { last = 0; return; }
+    var height = Math.ceil(box.height) + 2;
+    if (height === last) return;
+    last = height;
+    parent.postMessage({type: 'bs-wallpaper-height', height: height}, 'https://blacksymbols.com');
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(report); }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(queue).observe(wrap);
+  document.addEventListener('toggle', queue, true);
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue, {once:true});
+  window.addEventListener('pageshow', function () { last = 0; queue(); });
+  if (document.fonts) document.fonts.ready.then(queue);
+  queue();
+})();
 </script>
 </body>
 </html>
