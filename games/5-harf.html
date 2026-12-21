@@ -7,9 +7,15 @@
 
 #result{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}#result .panel{margin:0 auto;align-self:center;max-height:100%;padding:clamp(8px,1.7dvh,16px)}#resultTitle{font-size:clamp(17px,3.4dvh,28px);margin:0 0 5px}#outcome{margin:2px 0;font-size:clamp(12px,2.3dvh,15px)}#result canvas{width:clamp(90px,min(100%,calc(var(--game-height,100dvh) - 265px)),275px);max-width:100%;margin:6px auto}#result .button{margin:0;display:flex;align-items:center;justify-content:center;min-height:36px;font-size:clamp(11px,2dvh,14px);line-height:1.17}.image-actions,.result-nav{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.result-nav{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,440px);margin:0 auto}.make-garland{margin-top:8px!important}
 .share-action{display:flex!important;align-items:center;justify-content:center;gap:8px}.share-action[hidden],#shareCanvas[hidden],#saveShare[hidden],#shareStandalone[hidden]{display:none!important}.share-icon{flex:none}.share-wide{width:100%;margin-top:6px!important}#sharePanel .panel{max-height:100%}#shareCanvas{width:min(100%,31dvh,230px)}#shareCaption{display:block;width:100%;margin:5px 0 8px;padding:8px;resize:vertical;border:1px solid #555;border-radius:6px;background:#090909;color:#fff;font:inherit}.share-caption,#shareNote{font-size:13px}#shareNote{margin:6px 0;min-height:1em}
+/* Menu heading only; the exact original JPG bytes are unmodified. */
+#homeTitle{display:grid;justify-items:center;width:100%;gap:clamp(3px,1dvh,8px);letter-spacing:0}
+#homeTitle strong{font-size:clamp(30px,10.5dvh,90px);font-weight:900;line-height:1.04;letter-spacing:-.045em;margin:0}
+#homeTitle .heading-garland{width:min(96%,370px,77dvh);aspect-ratio:648/176;position:relative;display:block;overflow:hidden;background:#f5f5f3;border-radius:clamp(4px,1.3vw,8px)}
+#titleGarland{display:block;position:absolute;max-width:none;width:166.666667%;height:auto;left:-33.333333%;top:-269.886364%}
+@media(max-height:365px){#home.menu{gap:5px;padding-block:3px}#homeTitle strong{font-size:clamp(25px,9dvh,45px)}#homeTitle .heading-garland{width:min(94%,290px,66dvh)}}
 </style><main class="shell">
 <header class="site"><a class="site-logo" href="https://blacksymbols.com/" target="_top">BLACK SYMBOLS</a><button id="lang" type="button" aria-label="Language: Turkish / Russian"></button></header>
-<section id="home" class="screen menu"><h1><strong>5</strong><span id="titleLetters" data-t="letters"></span></h1><nav><button class="button primary" id="play" data-t="play"></button><button class="button" id="rules" data-t="rules"></button><button class="button" id="record" data-t="record"></button><button type="button" class="button share-action" id="shareHome"><svg class="share-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="feedback"></span></button><a class="button" target="_top" href="https://blacksymbols.com/" data-t="exit"></a></nav></section>
+<section id="home" class="screen menu"><h1 id="homeTitle"><strong id="titleNumber"></strong><span class="heading-garland" aria-hidden="true"><img id="titleGarland" alt="" width="1080" height="1080" decoding="async"></span></h1><nav><button class="button primary" id="play" data-t="play"></button><button class="button" id="rules" data-t="rules"></button><button class="button" id="record" data-t="record"></button><button type="button" class="button share-action" id="shareHome"><svg class="share-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="feedback"></span></button><a class="button" target="_top" href="https://blacksymbols.com/" data-t="exit"></a></nav></section>
 <section id="round" class="screen play" hidden><header class="toolbar"><button id="menu" class="mini" data-t="menu"></button><span id="level"></span><span class="coins">BLACK COIN: <span id="coins">0</span></span></header><div id="grid" class="board"></div><p id="msg" class="message" role="status"></p><div id="keyboard" class="keyboard"></div></section>
 <section id="detail" class="screen result" hidden><div class="panel"><h2 id="detailTitle"></h2><div id="detailBody"></div><button id="back" class="button primary" data-t="back"></button></div></section>
 <section id="result" class="screen result" hidden><div class="panel"><h2 id="resultTitle"></h2><p id="outcome"></p><canvas id="garland" width="1080" height="1080"></canvas><div class="image-actions"><button id="download" class="button" data-t="download"></button><a class="button" id="wallpaper" target="_top" href="https://blacksymbols.com/wallpaper" data-t="wallpaper"></a></div><button type="button" class="button share-action share-wide" id="shareResult" hidden><svg class="share-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="feedback"></span></button><a class="button make-garland" id="makeGarland" target="_top" href="https://blacksymbols.com/cumlekenditasarim" data-t="custom"></a></div><nav class="result-nav" aria-label="Game navigation"><button id="again" class="button primary" data-t="again"></button><button id="homeAgain" class="button" data-t="menu"></button><a id="resultExit" class="button" target="_top" href="https://blacksymbols.com/" data-t="exit"></a></nav></section>
@@ -97,6 +103,48 @@ const $=id=>document.getElementById(id);
 function bsUpper(v){return String(v??'').normalize('NFC').toLocaleUpperCase(({tr:'tr-TR',ru:'ru-RU',en:'en-US'})[lang]||'tr-TR');}
 const PLAY_BODY={"Ç":[1,77],"Ş":[1,78],"Ğ":[16,93],"Ö":[16,93],"Ü":[16,92],"İ":[8,31],"Ё":[16,77],"Й":[13,87],"Ц":[0,91],"Щ":[1,135],"Д":[0,76],"Q":[-1,133],"B":[0,121],"C":[1,135],"F":[0,113],"J":[0,109],"O":[-1,131],"S":[1,133],"U":[-1,150],"Б":[1,63],"Ж":[1,111],"З":[1,68],"Л":[-1,80],"У":[0,78],"Ф":[-1,100],"Ъ":[-1,124],"Ы":[0,120],"Ю":[-1,161],"Я":[0,111]};
 function playGlyph(ch){const d=SL[ch];if(!d)return ch;const [x,y,w,h]=d.vb.split(' ').map(Number);const [top,bottom]=PLAY_BODY[ch]||PLAY_BODY[({'В':'B','О':'O','С':'C'})[ch]]||[y,y+h];const scale=54/(bottom-top),tx=50-(x+w/2)*scale,ty=50-(top+bottom)*scale/2;return '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate('+tx+' '+ty+') scale('+scale+')">'+d.p.map(q=>'<path fill="#080808" fill-rule="evenodd" d="'+q+'"/>').join('')+'</g></svg>';}
+
+// Optical cap box of the grid only. The transform is uniform per SVG:
+// overhangs retain the exact outline and cannot reduce or shift the body.
+const GRID_BODY={
+  "Ç":[1,77],
+  "Ş":[1,78],
+  "Ğ":[16,93],
+  "Ö":[16,93],
+  "Ü":[16,92],
+  "İ":[6,31],
+  "Ё":[16,76],
+  "Й":[13,87],
+  "Ц":[0,91,0,87],
+  "Щ":[1,135,0,181],
+  "Д":[0,80,0,90],
+  "Q":[-1,133,0,148],
+  "B":[0,121],
+  "C":[1,135],
+  "F":[0,113],
+  "J":[0,109],
+  "O":[-1,131],
+  "S":[1,133],
+  "U":[-1,150],
+  "Б":[1,63],
+  "Ж":[1,111],
+  "З":[1,68],
+  "Л":[-1,80],
+  "У":[0,78],
+  "Ф":[-1,100],
+  "Ъ":[-1,124],
+  "Ы":[0,120],
+  "Ю":[-1,161],
+  "Я":[0,111],
+};
+function gridGlyph(ch){
+  const d=SL[ch];if(!d)return ch;
+  const [x,y,w,h]=d.vb.split(' ').map(Number);
+  const [top,bottom,left=x,right=x+w]=GRID_BODY[ch]||GRID_BODY[({'В':'B','О':'O','С':'C'})[ch]]||[y,y+h];
+  const cap=56,mid=50,scale=cap/(bottom-top);
+  const tx=mid-(left+right)/2*scale,ty=mid-(top+bottom)/2*scale;
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate('+tx+' '+ty+') scale('+scale+')">'+d.p.map(q=>'<path fill="#080808" fill-rule="evenodd" d="'+q+'"/>').join('')+'</g></svg>';
+}
 function glyph(ch){const d=SL[ch];if(!d)return ch;return '<svg viewBox="'+d.vb+'" aria-hidden="true">'+d.p.map(q=>'<path fill="#080808" fill-rule="evenodd" d="'+q+'"/>').join('')+'</svg>';}
 function vbP(vb){const a=vb.split(' ').map(Number);return {x:a[0],y:a[1],w:a[2],h:a[3]};}
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null;}}
@@ -105,9 +153,10 @@ const key='bs-five-harf-v2',data=load(key),stats={rounds:0,wins:0,attempts:0,sec
 const langs=['tr','ru','en'];function nextLang(){return langs[(langs.indexOf(lang)+1)%langs.length];}const remembered=load(key+'lang');let lang=langs.includes(remembered)?remembered:(/^ru\b/i.test(navigator.language)?'ru':'tr'),target='',input='',rows=[],started=0,status='',won=false,screen='home',detail='',ret='home',roundLang=null,shareReturn='home',shareWin=null,shareCount=null;const tr=()=>strings[lang]||strings.tr;const roundsByPack={tr:stats.rounds,ru:0,en:0,...stats.packs};stats.packs=roundsByPack;const sessions={};function stash(){if(roundLang===lang&&started&&!won&&rows.length<6)sessions[lang]={target,input,rows,started,status};}function resume(){const s=sessions[lang];if(!s){start();return;}({target,input,rows,started,status}=s);roundLang=lang;won=false;show('round');draw();}
 function show(id){screen=id;for(const n of ['home','round','detail','result','sharePanel'])$(n).hidden=n!==id;}
 function fitLegacyFrame(){if(window.parent===window)return;const available=Number(window.screen.availHeight||window.screen.height);if(available&&innerHeight>available+80)document.documentElement.style.setProperty('--game-height',Math.max(295,available-(innerWidth<700?190:145))+'px');else document.documentElement.style.removeProperty('--game-height');}window.addEventListener('resize',fitLegacyFrame);fitLegacyFrame();
-function localize(){document.documentElement.lang=lang;document.title='5 '+tr().letters+' · Black Symbols';$('lang').textContent=lang.toUpperCase();$('lang').setAttribute('aria-label',({ru:'Язык: русский. Нажми, чтобы переключить.',tr:'Dil: Türkçe. Değiştirmek için dokun.',en:'Language: English. Tap to switch.'})[lang]||'Language');document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});const label=$('titleLetters');label.classList.toggle('title-glyphs',lang==='tr');if(lang==='tr'){label.setAttribute('aria-label','HARF');label.innerHTML=Array.from('HARF',glyph).join('');}else{label.removeAttribute('aria-label');}label.parentElement.setAttribute('aria-label','5 '+tr().letters);if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result'){resultText();renderGarland(target);}if(screen==='sharePanel')renderSharePanel();}
+const MENU_TITLE={tr:["Beş","HARF","assets/title-harf.jpg"],ru:["Пять","БУКВ","assets/title-bukv.jpg"],en:["Five","LETTERS","assets/title-letters.jpg"]};
+function localize(){document.documentElement.lang=lang;const [number,letters,art]=MENU_TITLE[lang]||MENU_TITLE.tr;const full=number+' '+letters;document.title=full+' · Black Symbols';$('lang').textContent=lang.toUpperCase();$('lang').setAttribute('aria-label',({ru:'Язык: русский. Нажми, чтобы переключить.',tr:'Dil: Türkçe. Değiştirmek için dokun.',en:'Language: English. Tap to switch.'})[lang]||'Language');document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr()[e.dataset.t]});$('titleNumber').textContent=number;$('homeTitle').setAttribute('aria-label',full);const img=$('titleGarland');if(img.getAttribute('src')!==art)img.src=art;if(screen==='round')draw();if(screen==='detail')detailScreen(detail,ret);if(screen==='result'){resultText();renderGarland(target);}if(screen==='sharePanel')renderSharePanel();}
 function start(){roundLang=lang;const words=PACKS[lang]||PACKS.tr;target=words[(roundsByPack[lang]||0)%words.length];input='';rows=[];started=Date.now();status='';won=false;delete sessions[lang];show('round');draw();}
-function draw(){const t=tr();$('level').textContent=t.level+' '+((roundsByPack[lang]||0)+1);$('coins').textContent=stats.coins;const board=$('grid');board.setAttribute('aria-label',t.board);board.replaceChildren();let ranks={absent:1,present:2,correct:3},keys={};for(let i=0;i<6;i++){const row=document.createElement('div');row.className='row';const prev=rows[i];for(let j=0;j<5;j++){const box=document.createElement('div');const ch=prev?.[0][j]??(i===rows.length?input[j]:''),mark=prev?.[1][j]??'';box.className='cell '+mark+(i===rows.length&&j===input.length?' current':'');box.innerHTML=ch?playGlyph(ch):'';box.setAttribute('aria-label',ch?(ch+(mark?', '+t[mark]:'')):t.unknown);if(mark&&(!keys[ch]||ranks[mark]>ranks[keys[ch]]))keys[ch]=mark;row.append(box);}board.append(row);}
+function draw(){const t=tr();$('level').textContent=t.level+' '+((roundsByPack[lang]||0)+1);$('coins').textContent=stats.coins;const board=$('grid');board.setAttribute('aria-label',t.board);board.replaceChildren();let ranks={absent:1,present:2,correct:3},keys={};for(let i=0;i<6;i++){const row=document.createElement('div');row.className='row';const prev=rows[i];for(let j=0;j<5;j++){const box=document.createElement('div');const ch=prev?.[0][j]??(i===rows.length?input[j]:''),mark=prev?.[1][j]??'';box.className='cell '+mark+(i===rows.length&&j===input.length?' current':'');box.innerHTML=ch?gridGlyph(ch):'';box.setAttribute('aria-label',ch?(ch+(mark?', '+t[mark]:'')):t.unknown);if(mark&&(!keys[ch]||ranks[mark]>ranks[keys[ch]]))keys[ch]=mark;row.append(box);}board.append(row);}
 const kb=$('keyboard'),existing=kb.dataset.locale===lang&&kb.querySelector('[data-key]');const KEYS=keysFor();kb.setAttribute('aria-label',t.keyboard);if(!existing){kb.dataset.locale=lang;kb.replaceChildren();kb.style.setProperty('--key-spaces',lang==='ru'?'13':'10');kb.style.setProperty('--key-cols',lang==='ru'?'14.55':'11.55');for(let i=0;i<3;i++){const line=document.createElement('div');line.className='keys';for(const ch of [...KEYS[i],...(i===0?['⌫']:i===2?['↵']:[])]){const b=document.createElement('button');b.type='button';b.dataset.key=ch;b.onclick=()=>tap(ch);line.append(b);}kb.append(line);}}for(const b of kb.querySelectorAll('[data-key]')){const ch=b.dataset.key,act=ch==='⌫'||ch==='↵';b.className='key '+(act?'action':(keys[ch]||''));if(!b.firstChild||act)b.innerHTML=ch==='⌫'?'⌫':ch==='↵'?t.enter:playGlyph(ch);b.setAttribute('aria-label',ch==='⌫'?t.del:ch==='↵'?t.enter:ch+(keys[ch]?', '+t[keys[ch]]:''));}$('msg').textContent=status==='need'?t.need:rows.length?(lang==='ru'?(rows.length===5?'Осталась 1 попытка.':(rows.length>=2?'Осталось '+(6-rows.length)+' попытки.':'Осталось 5 попыток.')):(6-rows.length)+t.left):' ';}
 function tap(ch){if(screen!=='round')return;if(ch==='↵'){if(input.length!==5){status='need';draw();return;}rows.push([input,scoreGuess(input,target)]);won=input===target;if(won||rows.length===6){stats.rounds++;roundsByPack[roundLang]=(roundsByPack[roundLang]||0)+1;delete sessions[roundLang];if(won){stats.wins++;stats.coins+=5;stats.attempts+=rows.length;stats.seconds+=Math.max(1,Math.round((Date.now()-started)/1000));save(key+'shareWin',{word:target,locale:roundLang});}save(key,stats);show('result');resultText();renderGarland(target);return;}input='';}else if(ch==='⌫'){input=input.slice(0,-1);}else if(input.length<5&&alphabet().includes(ch)&&ch.length===1){input+=ch;}status='';draw();}
 function resultText(){$('resultTitle').textContent=won?tr().win:tr().loss;$('outcome').textContent=tr().word+' '+target;$('shareResult').hidden=!won;}
