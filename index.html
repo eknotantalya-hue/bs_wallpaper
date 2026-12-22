@@ -33,6 +33,12 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
 .pv{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:120px}
 .pvl{font-size:.58rem;letter-spacing:.18em;color:#aaa}
 .pv canvas{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 3px 14px rgba(0,0,0,.11)}
+.preview-frame{width:100%;position:relative}
+.preview-tools{position:absolute;z-index:1;top:8px;right:8px;display:flex;gap:6px}
+.zoom-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid #fff;background:#111;color:#fff;display:grid;place-items:center;font:800 22px/1 Montserrat,Arial,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 5px rgba(0,0,0,.22)}
+.zoom-btn:disabled{opacity:.35;cursor:default}
+.zoom-btn:focus-visible{outline:2px solid #FF8700;outline-offset:2px}
+.zoom-btn:not(:disabled):active{background:#FF8700;color:#111}
 .dlr{display:flex;gap:7px;margin-bottom:16px;width:100%;flex-wrap:wrap}
 .btn{flex:1;min-width:120px;background:#111;color:#fff;border:none;font-family:"Bebas Neue",sans-serif;font-size:.85rem;letter-spacing:.1em;padding:11px 6px;border-radius:4px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .btn:active{opacity:.7}
@@ -112,6 +118,9 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
 #quick-phrases .pgt::marker{color:#000}
 .policy,.hint,.flowblock p,.modmsg,.notice-inline,.contact-title-status,.cfield label,.ccheck,.download-promo{font-family:var(--bs-ui);font-size:var(--bs-copy);line-height:1.55}
 .nav-cta a,.flow-actions a,.flow-actions button,.btn{font-family:var(--bs-ui);font-size:.8125rem;font-weight:700;letter-spacing:.02em}
+.nav-cta a,.flow-actions a,.flow-actions button,.btn,.pb{border-radius:999px}
+#social-gate h3{text-align:center}
+#social-gate h3 span{display:block;white-space:nowrap}
 
 </style>
 </head>
@@ -163,13 +172,40 @@ select{background:#fff;border:1.5px solid #ddd;color:#111;font-family:"Bebas Neu
   </div>
 
   <div class="pvs">
-    <div class="pv" id="pv-phone"><div class="pvl">TELEFON 9:16</div><canvas id="cp"></canvas></div>
-    <div class="pv" id="pv-desktop"><div class="pvl">MASAÜSTÜ 16:9</div><canvas id="cd"></canvas></div>
-    <div class="pv temp-hide" id="pv-square"><div class="pvl">KARE 1:1</div><canvas id="cs"></canvas></div>
+    <div class="pv" id="pv-phone">
+      <div class="pvl">TELEFON 9:16</div>
+      <div class="preview-frame">
+        <canvas id="cp"></canvas>
+        <div class="preview-tools" role="group" aria-label="Telefon görsel yazı boyutu">
+          <button type="button" class="zoom-btn" id="zoom-p-minus" aria-label="Telefon yazıyı küçült" onclick="changePreviewZoom('p',-1)">−</button>
+          <button type="button" class="zoom-btn" id="zoom-p-plus" aria-label="Telefon yazıyı büyüt" onclick="changePreviewZoom('p',1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="pv" id="pv-desktop">
+      <div class="pvl">MASAÜSTÜ 16:9</div>
+      <div class="preview-frame">
+        <canvas id="cd"></canvas>
+        <div class="preview-tools" role="group" aria-label="Masaüstü görsel yazı boyutu">
+          <button type="button" class="zoom-btn" id="zoom-d-minus" aria-label="Masaüstü yazıyı küçült" onclick="changePreviewZoom('d',-1)">−</button>
+          <button type="button" class="zoom-btn" id="zoom-d-plus" aria-label="Masaüstü yazıyı büyüt" onclick="changePreviewZoom('d',1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="pv temp-hide" id="pv-square">
+      <div class="pvl">KARE 1:1</div>
+      <div class="preview-frame">
+        <canvas id="cs"></canvas>
+        <div class="preview-tools" role="group" aria-label="Kare görsel yazı boyutu">
+          <button type="button" class="zoom-btn" id="zoom-s-minus" aria-label="Kare yazıyı küçült" onclick="changePreviewZoom('s',-1)">−</button>
+          <button type="button" class="zoom-btn" id="zoom-s-plus" aria-label="Kare yazıyı büyüt" onclick="changePreviewZoom('s',1)">+</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="flowblock" id="social-gate">
-    <h3>ÜCRETSİZ GÖRSEL İÇİN BİZE DESTEK OL</h3>
+    <h3><span>ÜCRETSİZ GÖRSEL İÇİN</span><span>BİZE DESTEK OL</span></h3>
     <p>Bu araç ücretsizdir. Görselinizi hazırlamak için BLACK SYMBOLS sosyal medya hesaplarından birini takip ederek bize destek olun.</p>
     <div class="flow-actions">
       <button class="social-btn instagram" onclick="socialGateClick('instagram')">Instagram</button>
@@ -1164,127 +1200,156 @@ function measureRow(text, bodyH, s){
   return w;
 }
 
-function drawRow(ctx, rawText, W, cY, pal, s, lH, SAG){
+function layoutRow(rawText, W, cY, pal, s, lH, SAG){
   const CG=4*s, WG=lH*1.0, EXT=60*s;
-  // Build color map from rawText (with % markers)
-  const colorMap = buildColorMap(rawText, pal.letter);
-  // Filter to visible chars (no spaces handled separately)
-  // chars array = all chars including spaces, with colors
-  const chars = colorMap; // [{ch, color}]
-
-  // Compute widths
-  const ws = chars.map(({ch})=>{
-    if(ch===' ') return WG;
-    return letterDims(ch, lH).lW;
-  });
-
-  let raw=0;
+  const chars=buildColorMap(rawText,pal.letter);
+  const dims=chars.map(({ch})=>ch===' '?null:letterDims(ch,lH));
+  const ws=dims.map(dim=>dim?dim.lW:WG);
+  let totalW=0;
   chars.forEach(({ch},i)=>{
-    raw+=ws[i];
-    if(i<chars.length-1 && ch!==' ' && chars[i+1].ch!==' ') raw+=CG;
+    totalW+=ws[i];
+    if(i<chars.length-1 && ch!==' ' && chars[i+1].ch!==' ') totalW+=CG;
   });
+  const x0=W/2-totalW/2-EXT,x1=W/2+totalW/2+EXT,span=x1-x0;
+  const rBY=cY-lH/2+lH*.09;
+  const letters=[];
+  const bounds={left:x0,right:x1,top:rBY,bottom:rBY+SAG};
+  let x=W/2-totalW/2;
+  chars.forEach(({ch,color},i)=>{
+    const w=ws[i],dim=dims[i];
+    if(ch===' '){x+=w;return;}
+    const cx=x+w/2,t=(cx-x0)/span,rY=rBY+sagAt(t,SAG);
+    const angle=Math.atan(sagSlope(t,SAG,span))*.65;
+    const cy=rY-dim.anchorY+dim.lH/2;
+    // Envelope of the rotated letter, including protruding diacritics.
+    const halfW=(Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*dim.lH)/2;
+    const halfH=(Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*dim.lH)/2;
+    bounds.left=Math.min(bounds.left,cx-halfW);
+    bounds.right=Math.max(bounds.right,cx+halfW);
+    bounds.top=Math.min(bounds.top,cy-halfH);
+    bounds.bottom=Math.max(bounds.bottom,cy+halfH);
+    letters.push({ch,color,cx,cy,angle});
+    const nextCh=chars[i+1];
+    x+=w+(nextCh&&nextCh.ch!==' '?CG:0);
+  });
+  return {x0,span,rBY,letters,bounds};
+}
 
-  // No extra scaling here — lH already set by caller for uniform size
-  const totalW=raw, lHs=lH, cg=CG, ext=EXT;
-  const x0=W/2-totalW/2-ext, x1=W/2+totalW/2+ext, span=x1-x0;
-  const hIY=lHs*0.09, rBY=cY-lHs/2+hIY;
-
-  // Draw rope
+function drawRow(ctx, plan, pal, s, lH, SAG){
+  const {x0,span,rBY,letters}=plan;
   ctx.save();
-  ctx.strokeStyle=pal.rope; ctx.lineWidth=1.4*s; ctx.lineCap='round';
+  ctx.strokeStyle=pal.rope;ctx.lineWidth=1.4*s;ctx.lineCap='round';
   ctx.beginPath();
   for(let i=0;i<=120;i++){
-    const t=i/120, rx=x0+t*span, ry=rBY+sagAt(t,SAG);
+    const t=i/120,rx=x0+t*span,ry=rBY+sagAt(t,SAG);
     i===0?ctx.moveTo(rx,ry):ctx.lineTo(rx,ry);
   }
-  ctx.stroke(); ctx.restore();
+  ctx.stroke();ctx.restore();
 
-  // Draw letters
-  let x = W/2-totalW/2;
-  chars.forEach(({ch,color},i)=>{
-    const w=ws[i];
-    if(ch===' '){ x+=w; return; }
-    const lcx=x+w/2;
-    const t=(lcx-x0)/span;
-    const rY=rBY+sagAt(t,SAG);
-    const sl=sagSlope(t,SAG,span), ang=Math.atan(sl)*0.65;
-    const lb=buildLetter(ch, lHs, color);
+  letters.forEach(({ch,color,cx,cy,angle})=>{
+    const lb=buildLetter(ch,lH,color);
     ctx.save();
-    // Align rope to the two punched holes inside the body, not to dots/diacritics.
-    ctx.translate(lcx, rY - lb.anchorY + lb.lH/2);
-    ctx.rotate(ang);
-    // Soft shadow via globalAlpha trick
-    ctx.globalAlpha=0.12;
+    ctx.translate(cx,cy);
+    ctx.rotate(angle);
+    ctx.globalAlpha=.12;
     ctx.filter='blur('+(2*s)+'px)';
-    ctx.drawImage(lb.canvas, -lb.lW/2+2*s, -lb.lH/2+3*s);
-    ctx.filter='none'; ctx.globalAlpha=1;
-    ctx.drawImage(lb.canvas, -lb.lW/2, -lb.lH/2);
+    ctx.drawImage(lb.canvas,-lb.lW/2+2*s,-lb.lH/2+3*s);
+    ctx.filter='none';ctx.globalAlpha=1;
+    ctx.drawImage(lb.canvas,-lb.lW/2,-lb.lH/2);
     ctx.restore();
-    const nextCh = chars[i+1];
-    x += w + (nextCh && nextCh.ch!==' ' ? cg : 0);
   });
 }
 
-// Позиция подписи blacksymbols.com по форматам.
-// Чем больше коэффициент, тем выше подпись от нижнего края.
-// p=телефон 9:16 — заметно выше; d=desktop — как было; s=квадрат — немного выше.
-const LOGO_Y_FACTOR = { p: 3.35, d: 1.80, s: 2.25 };
-
-function renderTo(cv, W, H, raw, bgKey, fmt){
-  cv.width=W; cv.height=H;
-  const ctx=cv.getContext('2d');
-  const pal=PAL[bgKey]||PAL.w;
-  const s=W/1080;
-  ctx.fillStyle=pal.bg; ctx.fillRect(0,0,W,H);
-
-  const rows=parseRows(raw);
-  if(!rows.length) return;
-
-  // Uniform letter height: find longest row, scale so it fills 46% width
-  const BH=108*s;
-  let maxRaw=0;
-  rows.forEach(row=>{
-    const rw=measureRow(row,BH,s);
-    if(rw>maxRaw) maxRaw=rw;
-  });
-  const targetW=W*0.46;
-  const gScl=maxRaw>0?targetW/maxRaw:1;
-  // Cap at 180*s so it doesn't get too big for very short phrases
-  const lH=Math.min(BH*gScl, 180*s);
-  const SAG=34*s;
-  const RG=lH*0.52;
-  const totalH=rows.length*lH+(rows.length-1)*RG;
-  const sCY=H/2-totalH/2+lH/2;
-
-  rows.forEach((row,i)=>{
-    drawRow(ctx, row, W, sCY+i*(lH+RG), pal, s, lH, SAG);
-  });
-
-  // Logo / site label
-  ctx.save();
-  ctx.textAlign='center';
-  ctx.fillStyle=pal.letter;
-  ctx.font=Math.round(24*s)+"px 'Bebas Neue',sans-serif";
-  const factor = LOGO_Y_FACTOR[fmt] || 1.8;
-  const logoY = Math.max(40*s, Math.min(H-30*s, H-lH*factor));
-  ctx.fillText('blacksymbols.com', W/2, logoY);
-  ctx.restore();
-}
-
+const LOGO_TEXT='blacksymbols.com';
 const CFGS={p:{W:1080,H:1920},d:{W:1920,H:1080},s:{W:1080,H:1080}};
 const CVS={p:document.getElementById('cp'),d:document.getElementById('cd'),s:document.getElementById('cs')};
 const CACHE={};
+const PREVIEW_ZOOM={p:1,d:1,s:1};
+const PREVIEW_LAYOUT={};
 
-function bwGo(){
-  const raw = getRenderPhraseRaw();
-  const bg=document.getElementById('bg').value;
+function renderTo(cv,W,H,raw,bgKey,fmt){
+  cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d'),pal=PAL[bgKey]||PAL.w,s=W/1080;
+  ctx.fillStyle=pal.bg;ctx.fillRect(0,0,W,H);
+  const rows=parseRows(raw).filter(row=>stripAccent(row).trim());
+  if(!rows.length) return null;
+
+  // Keep the original starting scale, then scale the entire phrase as one object.
+  const BH=108*s,maxRaw=Math.max(...rows.map(row=>measureRow(row,BH,s)));
+  const lH=Math.min(BH*(maxRaw>0?W*.46/maxRaw:1),180*s);
+  const SAG=34*s,RG=lH*.52,totalH=rows.length*lH+(rows.length-1)*RG;
+  const sCY=H/2-totalH/2+lH/2;
+  const plans=rows.map((row,i)=>layoutRow(row,W,sCY+i*(lH+RG),pal,s,lH,SAG));
+  const b={
+    left:Math.min(...plans.map(r=>r.bounds.left)),right:Math.max(...plans.map(r=>r.bounds.right)),
+    top:Math.min(...plans.map(r=>r.bounds.top)),bottom:Math.max(...plans.map(r=>r.bounds.bottom))
+  };
+
+  // Logo stays the original size, and its actual ink bounds stay visible.
+  const logoFontSize=Math.round(24*s);
+  ctx.font=logoFontSize+"px 'Bebas Neue',sans-serif";
+  ctx.textBaseline='alphabetic';
+  const textMetrics=ctx.measureText(LOGO_TEXT);
+  const ascent=Number.isFinite(textMetrics.actualBoundingBoxAscent)&&textMetrics.actualBoundingBoxAscent>0?textMetrics.actualBoundingBoxAscent:logoFontSize;
+  const descent=Number.isFinite(textMetrics.actualBoundingBoxDescent)?Math.max(0,textMetrics.actualBoundingBoxDescent):logoFontSize*.25;
+  const logoHeight=ascent+descent;
+  const shadow=10*s,edge=10*s;
+  const spanX=Math.max(W/2-b.left,b.right-W/2);
+  // Reserve one scaled letter-height after the phrase, the logo itself,
+  // and another scaled letter-height below the logo. When necessary move
+  // the phrase up just enough to fit its logo without shrinking it prematurely.
+  const maxZoom=Math.max(.01,Math.min(2.5,
+    (W/2-edge)/(spanX+shadow),
+    (H-logoHeight-2*edge)/(b.bottom-b.top+2*shadow+2*lH)));
+  const minZoom=Math.min(.4,maxZoom);
+  const zoom=Math.min(maxZoom,Math.max(minZoom,PREVIEW_ZOOM[fmt]??1));
+  const lineHeight=lH*zoom;
+  const centeredTop=H/2+(b.top-H/2-shadow)*zoom;
+  const centeredBottom=H/2+(b.bottom-H/2+shadow)*zoom;
+  const minShift=edge-centeredTop;
+  const maxShift=H-edge-centeredBottom-2*lineHeight-logoHeight;
+  const shiftY=Math.max(minShift,Math.min(0,maxShift));
+  ctx.save();
+  ctx.translate(W/2,H/2+shiftY);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+  plans.forEach(plan=>drawRow(ctx,plan,pal,s,lH,SAG));
+  ctx.restore();
+
+  const phraseBottom=centeredBottom+shiftY;
+  const logoTop=phraseBottom+lineHeight;
+  ctx.save();
+  ctx.font=logoFontSize+"px 'Bebas Neue',sans-serif";
+  ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.fillStyle=pal.letter;
+  ctx.fillText(LOGO_TEXT,W/2,logoTop+ascent);
+  ctx.restore();
+  return {zoom,minZoom,maxZoom,phraseBottom,logoTop,logoBottom:logoTop+logoHeight,lineHeight};
+}
+
+function updateZoomButtons(key,layout){
+  const minus=document.getElementById('zoom-'+key+'-minus');
+  const plus=document.getElementById('zoom-'+key+'-plus');
+  if(!minus||!plus)return;
+  minus.disabled=!layout||layout.zoom<=layout.minZoom+.0001;
+  plus.disabled=!layout||layout.zoom>=layout.maxZoom-.0001;
+}
+function changePreviewZoom(key,direction){
+  if(!CFGS[key]||!PREVIEW_LAYOUT[key])return;
+  const {zoom,minZoom,maxZoom}=PREVIEW_LAYOUT[key];
+  PREVIEW_ZOOM[key]=Math.min(maxZoom,Math.max(minZoom,zoom*(direction>0?1.15:1/1.15)));
+  bwGo(key);
+}
+function bwGo(only){
+  const raw=getRenderPhraseRaw(),bg=document.getElementById('bg').value;
   for(const[key,cfg]of Object.entries(CFGS)){
+    if(only&&only!==key)continue;
     const off=document.createElement('canvas');
-    off.width=cfg.W; off.height=cfg.H;
-    renderTo(off,cfg.W,cfg.H,raw,bg,key);
+    off.width=cfg.W;off.height=cfg.H;
+    const layout=renderTo(off,cfg.W,cfg.H,raw,bg,key);
+    PREVIEW_LAYOUT[key]=layout;
+    updateZoomButtons(key,layout);
     CACHE[key]=off;
     const cv=CVS[key];
-    cv.width=cfg.W; cv.height=cfg.H;
+    cv.width=cfg.W;cv.height=cfg.H;
     cv.getContext('2d').drawImage(off,0,0);
   }
 }
@@ -1477,6 +1542,7 @@ PHRASE_GROUPS.forEach(group=>{
 function init(){ defaultPhonePrefix(); sanitizePhoneInput(); validateContactForm(false); updateActionButtons(); bwInput(); }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); }
 else{ setTimeout(init,0); }
+if(document.fonts) document.fonts.ready.then(()=>bwGo());
 window.addEventListener('resize',()=>{ clearTimeout(window._rt); window._rt=setTimeout(bwGo,200); });
 </script>
 <script id="bs-wallpaper-child-size">
